@@ -1,0 +1,31 @@
+body {
+    background-color: #f5f5f5;
+    color: #222222;
+}
+
+.bg-ifpe {
+    background-color: #006633;
+}
+
+h1, h2, h3 {
+    color: #006633;
+}
+
+a {
+    color: #006633;
+}
+
+
+.btn-success {
+    --bs-btn-bg: #006633;
+    --bs-btn-border-color: #006633;
+    --bs-btn-hover-bg: #004d26;
+    --bs-btn-hover-border-color: #004d26;
+    --bs-btn-active-bg: #004d26;
+    --bs-btn-active-border-color: #004d26;
+}
+
+.table thead th {
+    background-color: #006633;
+    color: white;
+}

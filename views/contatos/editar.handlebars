@@ -1,0 +1,33 @@
+<h1>Editar Contato</h1>
+
+<form action="/contatos/atualizar/{{contato.id}}" method="POST" class="card card-body shadow-sm">
+  <div class="mb-3">
+    <label for="campus" class="form-label">Campus</label>
+    <input type="text" class="form-control" id="campus" name="campus" value="{{contato.campus}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="telefone" class="form-label">Telefone</label>
+    <input type="text" class="form-control" id="telefone" name="telefone" value="{{contato.telefone}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">E-mail</label>
+    <input type="email" class="form-control" id="email" name="email" value="{{contato.email}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="UsuarioId" class="form-label">Responsável (opcional)</label>
+    <select class="form-select" id="UsuarioId" name="UsuarioId">
+      <option value="">Nenhum</option>
+      {{#each usuarios}}
+      <option value="{{id}}" {{#if (eq id ../contato.UsuarioId)}}selected{{/if}}>{{nome}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+    <a href="/contatos" class="btn btn-link">Cancelar</a>
+  </div>
+</form>

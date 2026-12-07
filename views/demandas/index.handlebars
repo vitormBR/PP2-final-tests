@@ -1,0 +1,65 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Demandas de Materiais</h1>
+  {{#if podeGerenciar}}
+  <a href="/demandas/nova" class="btn btn-success">Cadastrar Demanda</a>
+  {{/if}}
+</div>
+
+<form action="/demandas" method="GET" class="row g-2 mb-4">
+  <div class="col-md-5">
+    <label for="busca" class="visually-hidden">Buscar por título</label>
+    <input type="text" class="form-control" id="busca" name="busca" value="{{busca}}" placeholder="Buscar por título...">
+  </div>
+  <div class="col-md-4">
+    <label for="area" class="visually-hidden">Área</label>
+    <select class="form-select" id="area" name="area">
+      <option value="">Todas as áreas</option>
+      {{#each areas}}
+      <option value="{{this}}" {{#if (eq this ../area)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-success w-100">Filtrar</button>
+  </div>
+</form>
+
+<div class="row g-3">
+  {{#each demandas}}
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h3 class="h5">{{titulo}}</h3>
+        <p class="text-muted mb-2">{{campus}} | {{area}} | <span class="badge text-bg-secondary">{{status}}</span></p>
+        <p>{{descricao}}</p>
+        {{#if itens}}<p class="mb-2"><strong>Itens:</strong> {{itens}}</p>{{/if}}
+        <p class="small text-muted mb-0">
+          {{#if solicitante}}Solicitante: {{solicitante.nome}} | {{/if}}
+          Apoiadores: {{totalApoiadores}}
+        </p>
+      </div>
+      <div class="card-footer bg-white">
+        {{#if jaApoiou}}
+        <form action="/demandas/desapoiar/{{id}}" method="POST" class="d-inline">
+          <button type="submit" class="btn btn-outline-secondary btn-sm">Cancelar apoio</button>
+        </form>
+        {{else}}
+        <form action="/demandas/apoiar/{{id}}" method="POST" class="d-inline">
+          <button type="submit" class="btn btn-success btn-sm">Quero doar</button>
+        </form>
+        {{/if}}
+
+        {{#if @root.podeGerenciar}}
+        <a href="/demandas/editar/{{id}}" class="btn btn-warning btn-sm">Editar</a>
+
+        <form action="/demandas/deletar/{{id}}" method="POST" class="d-inline" onsubmit="return confirm('Excluir esta demanda?')">
+          <button type="submit" class="btn btn-danger btn-sm">Deletar</button>
+        </form>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <p class="text-muted">Nenhuma demanda encontrada.</p>
+  {{/each}}
+</div>

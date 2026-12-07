@@ -1,0 +1,38 @@
+<h1>Nova Demanda</h1>
+
+<form action="/demandas/criar" method="POST" class="card card-body shadow-sm">
+  <div class="mb-3">
+    <label for="titulo" class="form-label">Título</label>
+    <input type="text" class="form-control" id="titulo" name="titulo" placeholder="Ex: Equipamentos de Laboratório" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="area" class="form-label">Área</label>
+    <select class="form-select" id="area" name="area" required>
+      <option value="">Selecione uma área</option>
+      {{#each areas}}
+      <option value="{{this}}">{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="campus" class="form-label">Campus Solicitante</label>
+    <input type="text" class="form-control" id="campus" name="campus" placeholder="Ex: IFPE Recife" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="descricao" class="form-label">Descrição</label>
+    <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva a necessidade..."></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="itens" class="form-label">Itens Solicitados</label>
+    <input type="text" class="form-control" id="itens" name="itens" placeholder="Ex: Béqueres, Pipetas...">
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-success">Criar Demanda</button>
+    <a href="/demandas" class="btn btn-link">Cancelar</a>
+  </div>
+</form>

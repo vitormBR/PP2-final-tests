@@ -1,0 +1,46 @@
+<h1>Editar Demanda</h1>
+
+<form action="/demandas/atualizar/{{demanda.id}}" method="POST" class="card card-body shadow-sm">
+  <div class="mb-3">
+    <label for="titulo" class="form-label">Título</label>
+    <input type="text" class="form-control" id="titulo" name="titulo" value="{{demanda.titulo}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="area" class="form-label">Área</label>
+    <select class="form-select" id="area" name="area" required>
+      {{#each areas}}
+      <option value="{{this}}" {{#if (eq this ../demanda.area)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="campus" class="form-label">Campus</label>
+    <input type="text" class="form-control" id="campus" name="campus" value="{{demanda.campus}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="descricao" class="form-label">Descrição</label>
+    <textarea class="form-control" id="descricao" name="descricao" rows="3">{{demanda.descricao}}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="itens" class="form-label">Itens</label>
+    <input type="text" class="form-control" id="itens" name="itens" value="{{demanda.itens}}">
+  </div>
+
+  <div class="mb-3">
+    <label for="status" class="form-label">Status</label>
+    <select class="form-select" id="status" name="status">
+      <option value="aberta" {{#if (eq demanda.status 'aberta')}}selected{{/if}}>Aberta</option>
+      <option value="em-andamento" {{#if (eq demanda.status 'em-andamento')}}selected{{/if}}>Em andamento</option>
+      <option value="concluida" {{#if (eq demanda.status 'concluida')}}selected{{/if}}>Concluída</option>
+    </select>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="/demandas" class="btn btn-link">Cancelar</a>
+  </div>
+</form>

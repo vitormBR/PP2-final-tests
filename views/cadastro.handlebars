@@ -1,0 +1,48 @@
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-4 text-center">Criar conta de doador</h1>
+
+        {{#if erro}}
+        <div class="alert alert-danger">{{erro}}</div>
+        {{/if}}
+
+        <form action="/cadastro" method="POST">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="nome" name="nome" value="{{usuario.nome}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{usuario.email}}" autocomplete="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="senha" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="senha" name="senha" autocomplete="new-password" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="matricula" class="form-label">Matrícula</label>
+            <input type="text" class="form-control" id="matricula" name="matricula" value="{{usuario.matricula}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="campus" class="form-label">Campus</label>
+            <select class="form-select" id="campus" name="campus" required>
+              <option value="">Selecione um campus</option>
+              {{#each campi}}
+              <option value="{{this}}" {{#if (eq this ../usuario.campus)}}selected{{/if}}>{{this}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-success">Cadastrar</button>
+          <a href="/login" class="btn btn-link">Voltar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

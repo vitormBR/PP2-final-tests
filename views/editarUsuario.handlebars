@@ -1,0 +1,46 @@
+<h1>Editar Usuário</h1>
+
+<form action="/usuarios/atualizar/{{usuario.id}}" method="POST" class="card card-body shadow-sm">
+  <div class="mb-3">
+    <label for="nome" class="form-label">Nome</label>
+    <input type="text" class="form-control" id="nome" name="nome" value="{{usuario.nome}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" value="{{usuario.email}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="senha" class="form-label">Nova senha</label>
+    <input type="password" class="form-control" id="senha" name="senha" autocomplete="new-password" placeholder="Deixe em branco para manter a atual">
+  </div>
+
+  <div class="mb-3">
+    <label for="matricula" class="form-label">Matrícula</label>
+    <input type="text" class="form-control" id="matricula" name="matricula" value="{{usuario.matricula}}" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="campus" class="form-label">Campus</label>
+    <select class="form-select" id="campus" name="campus" required>
+      {{#each campi}}
+      <option value="{{this}}" {{#if (eq this ../usuario.campus)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="perfil" class="form-label">Perfil</label>
+    <select class="form-select" id="perfil" name="perfil" required>
+      {{#each perfis}}
+      <option value="{{this}}" {{#if (eq this ../usuario.perfil)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+    <a href="/usuarios" class="btn btn-link">Cancelar</a>
+  </div>
+</form>
